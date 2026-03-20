@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warkop 7ujuh – Menu Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ======== PAGE: MENU ======== -->
+<div id="page-menu" class="page active">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="store-meta">
+        <div class="store-logo">7</div>
+        <div>
+          <h1 class="store-name">Warkop 7ujuh <span class="caret">⌄</span></h1>
+          <p class="table-badge">🪑 jakarta selatan · Bintaro</p>
+        </div>
+      </div>
+      <button class="lang-btn">ID</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-ico">⌕</span>
+      <input type="text" id="searchInput" placeholder="Cari menu favoritmu…" oninput="filterMenu()" />
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="setTab(this,'all')">✦ Semua</button>
+    <button class="tab" onclick="setTab(this,'food')">🍜 Makanan</button>
+    <button class="tab" onclick="setTab(this,'coffee')">☕ Coffee</button>
+    <button class="tab" onclick="setTab(this,'foto')">📷 Fotografi</button>
+    <button class="tab" onclick="setTab(this,'tanaman')">🌿 Tanaman</button>
+  </nav>
+
+  <div class="promo-banner">
+    <div class="promo-text">
+      <p class="promo-label">✦ Member Eksklusif</p>
+      <p class="promo-title">Login & dapatkan penawaran spesial!</p>
+    </div>
+    <a href="#" class="promo-btn">Masuk →</a>
+  </div>
+
+  <main class="main">
+
+    <section class="section" id="sec-cards">
+      <div class="section-header">
+        <h2 class="sec-title">🔥 Paling Laris</h2>
+      </div>
+      <div class="card-scroll">
+
+        <div class="card" data-cat="food">
+          <div class="card-img">
+            <span class="chip">Terlaris</span>
+            <img src="mie goreng.jpg" alt="Indomie Goreng" onerror="this.src='https://placehold.co/200x160/FF6B35/fff?text=Indomie+Goreng'" />
+            <button class="fab" onclick="quickAdd('Indomie Goreng',10000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Indomie Goreng</p>
+            <p class="c-price">Rp10.000</p>
+          </div>
+        </div>
+
+        <div class="card" data-cat="food">
+          <div class="card-img">
+            <span class="chip">Terlaris</span>
+            <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=300&h=200&fit=crop" alt="Indomie Rebus" onerror="this.src='https://placehold.co/200x160/FF6B35/fff?text=Indomie+Rebus'" />
+            <button class="fab" onclick="quickAdd('Indomie Rebus',10000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Indomie Rebus</p>
+            <p class="c-price">Rp10.000</p>
+          </div>
+        </div>
+
+        <div class="card" data-cat="coffee">
+          <div class="card-img">
+            <span class="chip">Terlaris</span>
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&h=200&fit=crop" alt="Bombon Coffee" />
+            <button class="fab" onclick="quickAdd('Bombon Coffee',13000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Bombon Coffee</p>
+            <p class="c-price">Rp13.000</p>
+          </div>
+        </div>
+
+        <div class="card" data-cat="coffee">
+          <div class="card-img">
+            <span class="chip">Terlaris</span>
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=200&fit=crop" alt="Americano" />
+            <button class="fab" onclick="quickAdd('Americano',16000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Americano</p>
+            <p class="c-price">Rp16.000</p>
+          </div>
+        </div>
+
+        <div class="card" data-cat="coffee">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=200&fit=crop" alt="Kopi Susu Aren" />
+            <button class="fab" onclick="quickAdd('Kopi Susu Aren',15000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Kopi Susu Aren</p>
+            <p class="c-price">Rp15.000</p>
+          </div>
+        </div>
+
+        <div class="card" data-cat="coffee">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=300&h=200&fit=crop" alt="Cappuccino" />
+            <button class="fab" onclick="quickAdd('Cappuccino',18000)">+</button>
+          </div>
+          <div class="card-body">
+            <p class="c-name">Cappuccino</p>
+            <p class="c-price">Rp18.000</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="sec-list">
+      <div class="section-header">
+        <h2 class="sec-title">📋 Semua Menu</h2>
+      </div>
+      <div class="list-menu">
+
+        <div class="list-item" data-cat="food">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Indomie_goreng.jpg/640px-Indomie_goreng.jpg" alt="Indomie Goreng" onerror="this.src='https://placehold.co/80x80/FF6B35/fff?text=IG'" />
+          <div class="li-info">
+            <p class="li-name">Indomie Goreng</p>
+            <p class="li-desc">Mie goreng dengan telur & sayuran segar</p>
+            <p class="li-price">Rp10.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Indomie Goreng',10000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="food">
+          <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=120&h=120&fit=crop" alt="Indomie Rebus" onerror="this.src='https://placehold.co/80x80/FF6B35/fff?text=IR'" />
+          <div class="li-info">
+            <p class="li-name">Indomie Rebus</p>
+            <p class="li-desc">Kuah gurih hangat, topping lengkap</p>
+            <p class="li-price">Rp10.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Indomie Rebus',10000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="coffee">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=120&h=120&fit=crop" alt="Bombon Coffee" />
+          <div class="li-info">
+            <p class="li-name">Bombon Coffee</p>
+            <p class="li-desc">Espresso manis dengan susu kental manis</p>
+            <p class="li-price">Rp13.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Bombon Coffee',13000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="coffee">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=120&h=120&fit=crop" alt="Americano" />
+          <div class="li-info">
+            <p class="li-name">Americano</p>
+            <p class="li-desc">Espresso dengan air panas, bold & clean</p>
+            <p class="li-price">Rp16.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Americano',16000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="coffee">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=120&h=120&fit=crop" alt="Kopi Susu Aren" />
+          <div class="li-info">
+            <p class="li-name">Kopi Susu Aren</p>
+            <p class="li-desc">Kopi susu dengan gula aren asli</p>
+            <p class="li-price">Rp15.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Kopi Susu Aren',15000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="coffee">
+          <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=120&h=120&fit=crop" alt="Cappuccino" />
+          <div class="li-info">
+            <p class="li-name">Cappuccino</p>
+            <p class="li-desc">Espresso dengan milk foam lembut</p>
+            <p class="li-price">Rp18.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Cappuccino',18000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="foto">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=120&h=120&fit=crop" alt="Fotografi" />
+          <div class="li-info">
+            <p class="li-name">Jasa Fotografi 1 Jam</p>
+            <p class="li-desc">Sesi foto profesional di lokasi warkop</p>
+            <p class="li-price">Rp250.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Jasa Fotografi 1 Jam',250000)">+</button>
+        </div>
+
+        <div class="list-item" data-cat="tanaman">
+          <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=120&h=120&fit=crop" alt="Tanaman Hias" />
+          <div class="li-info">
+            <p class="li-name">Tanaman Hias</p>
+            <p class="li-desc">Tanaman hias cantik siap pajang</p>
+            <p class="li-price">Rp50.000</p>
+          </div>
+          <button class="fab-sm" onclick="quickAdd('Tanaman Hias',50000)">+</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="cart-left">
+      <span class="cart-badge" id="cartCount">0</span>
+      <span class="cart-label">item</span>
+    </div>
+    <div class="cart-mid" id="cartTotal">Rp0</div>
+    <button class="cart-cta" onclick="goToCheckout()">Pesan →</button>
+  </div>
+
+</div>
+
+
+<!-- ======== PAGE: CHECKOUT ======== -->
+<div id="page-checkout" class="page">
+
+  <div class="co-header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <h2 class="co-title">Konfirmasi Pesanan</h2>
+    <div style="width:36px"></div>
+  </div>
+
+  <div class="co-body">
+
+    <div class="co-card">
+      <p class="co-label">Tipe Pesanan</p>
+      <div class="tipe-wrap">
+        <button class="tipe-btn active" id="tipe-sini" onclick="setTipe('sini')">🍽️ Makan di Sini</button>
+        <button class="tipe-btn" id="tipe-bawa" onclick="setTipe('bawa')">🛍️ Bawa Pulang</button>
+      </div>
+    </div>
+
+    <div class="co-card">
+      <p class="co-label">Rincian Pesanan</p>
+      <div id="coItemList"></div>
+      <div class="note-wrap">
+        <label class="note-label">📝 Catatan untuk Dapur <span class="optional">(Opsional)</span></label>
+        <textarea id="kitchenNote" class="note-input" placeholder="Contoh: Indomie jangan terlalu matang, pedas sedang…" rows="3"></textarea>
+      </div>
+    </div>
+
+    <div class="co-card">
+      <p class="co-label">Metode Pembayaran</p>
+      <div class="pay-list">
+
+        <label class="pay-item" id="pay-qris">
+          <div class="pay-icon qris-icon">⊞</div>
+          <div class="pay-info">
+            <p class="pay-name">Scan QRIS</p>
+            <p class="pay-sub">Gopay, OVO, Dana, ShopeePay</p>
+          </div>
+          <input type="radio" name="payment" value="qris" checked onchange="setPayment('pay-qris')" />
+          <span class="radio-dot"></span>
+        </label>
+
+        <label class="pay-item" id="pay-tunai">
+          <div class="pay-icon cash-icon">💵</div>
+          <div class="pay-info">
+            <p class="pay-name">Tunai di Kasir</p>
+            <p class="pay-sub">Bayar langsung ke kasir</p>
+          </div>
+          <input type="radio" name="payment" value="tunai" onchange="setPayment('pay-tunai')" />
+          <span class="radio-dot"></span>
+        </label>
+
+        <label class="pay-item" id="pay-transfer">
+          <div class="pay-icon transfer-icon">🏦</div>
+          <div class="pay-info">
+            <p class="pay-name">Transfer Bank</p>
+            <p class="pay-sub">BCA, Mandiri, BNI, BRI</p>
+          </div>
+          <input type="radio" name="payment" value="transfer" onchange="setPayment('pay-transfer')" />
+          <span class="radio-dot"></span>
+        </label>
+
+      </div>
+    </div>
+
+    <div class="co-card summary-card">
+      <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">Rp0</span></div>
+      <div class="sum-row"><span>Biaya Layanan</span><span>Rp2.000</span></div>
+      <div class="sum-divider"></div>
+      <div class="sum-row total-row"><span>Total</span><span id="sumTotal">Rp0</span></div>
+    </div>
+
+  </div>
+
+  <div class="pay-bar">
+    <div class="pay-bar-info">
+      <p class="pb-label">Total Pembayaran</p>
+      <p class="pb-total" id="pbTotal">Rp0</p>
+    </div>
+    <button class="bayar-btn" onclick="confirmOrder()">BAYAR SEKARANG</button>
+  </div>
+
+</div>
+
+
+<!-- ======== PAGE: SUCCESS ======== -->
+<div id="page-success" class="page">
+  <div class="success-wrap">
+    <div class="success-ring">
+      <div class="success-icon">✓</div>
+    </div>
+    <h2 class="success-title">Pesanan Diterima!</h2>
+    <p class="success-sub">Pesananmu sedang diproses dapur.<br>Harap tunggu sebentar ya ☕</p>
+    <div class="order-no-card">No. Pesanan: <strong id="orderNo">#001</strong></div>
+    <button class="back-home-btn" onclick="resetAll()">← Kembali ke Menu</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
